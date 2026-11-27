@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { mount } from "../components/mount";
 import '../styles/index.css';
 import { Header } from '../components/Header';
+import { WhatsAppFlotante } from "../components/WhatsAppFlotante";
 import { Footer } from '../components/Footer';
 import { Hero } from '../sections/Hero';
 import { ProyectoDestacado } from '../sections/ProyectoDestacado';
@@ -30,6 +31,7 @@ export function Portada() {
         <Contacto />
       </main>
       <Footer />
+      <WhatsAppFlotante />
     </>
   );
 }

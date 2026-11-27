@@ -1,8 +1,8 @@
-import { identity, enlaces } from "../content/identity";
-import { secciones, pie } from "../content/copy";
+import { identity, enlaces, redes } from "../content/identity";
+import { secciones, pie, whatsapp } from "../content/copy";
 import { Brand } from "./Header";
 import { Boton } from "./Boton";
-import { Icon } from "./Icon";
+import { Icon, IconoWhatsApp, IconoMarca } from "./Icon";
 export function Footer({ base = "" }) {
   return (
     <footer data-inert-target>
@@ -21,6 +21,17 @@ export function Footer({ base = "" }) {
             <Boton href={base + "#contacto"} flecha>
               Hablemos de tu proyecto
             </Boton>
+            <a
+              className="footer-whatsapp"
+              href={enlaces.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Escribir por WhatsApp (se abre en otra pestaña)"
+            >
+              <IconoWhatsApp />
+              <span>{whatsapp.invitacion}</span>
+              <strong>{whatsapp.enlace}</strong>
+            </a>
           </div>
         </div>
       </div>
@@ -40,33 +51,20 @@ export function Footer({ base = "" }) {
             </div>
             <div>
               <p className="eyebrow">Conecta</p>
-              <ul>
-                <li>
-                  <a
-                    href={enlaces.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Instagram <Icon name="arrow" />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={enlaces.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub <Icon name="arrow" />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={enlaces.email}
-                    aria-label={"Correo electrónico: " + identity.email}
-                  >
-                    Correo <Icon name="arrow" />
-                  </a>
-                </li>
+              <ul className="redes">
+                {redes.map((r) => (
+                  <li key={r.nombre}>
+                    <a
+                      href={r.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${r.nombre} de JdDLabs (se abre en otra pestaña)`}
+                    >
+                      <IconoMarca nombre={r.icono} />
+                      {r.nombre}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
             <nav aria-label="Navegación del pie">

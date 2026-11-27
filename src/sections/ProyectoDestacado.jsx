@@ -1,6 +1,43 @@
-import { proyecto, casoEstudio, titulares } from "../content/copy";
+import { proyectos, titulares } from "../content/copy";
 import { TituloSeccion } from "../components/TituloSeccion";
 import { Boton } from "../components/Boton";
+
+/** Tarjeta de un proyecto: foto, año y sector, titular y los dos enlaces. */
+function TarjetaProyecto({ p }) {
+  return (
+    <article className="project-grid">
+      {p.captura && (
+        <img
+          className="project-photo"
+          src={p.captura.src}
+          alt={p.captura.alt}
+          width={p.captura.ancho}
+          height={p.captura.alto}
+          loading="lazy"
+          decoding="async"
+        />
+      )}
+      <div className="project-copy">
+        <p className="eyebrow">
+          {p.caso.anio} / {p.categoria}
+        </p>
+        <h3>
+          {p.titularTarjeta} <span className="title-accent">{p.cliente}</span>
+        </h3>
+        <p>{p.descripcion}</p>
+        <div className="button-row">
+          <Boton href={p.url} externo>
+            {p.textoEnlace}
+          </Boton>
+          <Boton href={p.urlCaso} variante="fantasma" flecha>
+            {p.enlaceCaso}
+          </Boton>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function ProyectoDestacado() {
   return (
     <section id="proyecto" className="section project-section">
@@ -11,37 +48,11 @@ export function ProyectoDestacado() {
         >
           {titulares.proyecto.titulo}
         </TituloSeccion>
-        <article className="project-grid">
-          {proyecto.captura && (
-            <img
-              className="project-photo"
-              src={proyecto.captura.src}
-              alt={proyecto.captura.alt}
-              width={proyecto.captura.ancho}
-              height={proyecto.captura.alto}
-              loading="lazy"
-              decoding="async"
-            />
-          )}
-          <div className="project-copy">
-            <p className="eyebrow">
-              {casoEstudio.anio} / {proyecto.categoria}
-            </p>
-            <h3>
-              Nueva presencia digital para{" "}
-              <span className="title-accent">{proyecto.cliente}</span>
-            </h3>
-            <p>{proyecto.descripcion}</p>
-            <div className="button-row">
-              <Boton href={proyecto.url} externo>
-                {proyecto.textoEnlace}
-              </Boton>
-              <Boton href={proyecto.urlCaso} variante="fantasma" flecha>
-                {proyecto.enlaceCaso}
-              </Boton>
-            </div>
-          </div>
-        </article>
+        <div className="project-list">
+          {proyectos.map((p) => (
+            <TarjetaProyecto key={p.urlCaso} p={p} />
+          ))}
+        </div>
       </div>
     </section>
   );

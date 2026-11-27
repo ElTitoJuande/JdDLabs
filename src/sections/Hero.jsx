@@ -1,6 +1,7 @@
-import { hero } from "../content/copy";
+import { hero, whatsapp } from "../content/copy";
+import { enlaces } from "../content/identity";
 import { Boton } from "../components/Boton";
-import { Icon } from "../components/Icon";
+import { Icon, IconoWhatsApp } from "../components/Icon";
 export function Hero() {
   return (
     <>
@@ -37,6 +38,18 @@ export function Hero() {
               {hero.ctaSecundario}
             </Boton>
           </div>
+          <p className="hero-whatsapp">
+            <a
+              href={enlaces.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Escribir por WhatsApp (se abre en otra pestaña)"
+            >
+              <IconoWhatsApp />
+              <span>{whatsapp.invitacion}</span>
+              <strong>{whatsapp.enlace}</strong>
+            </a>
+          </p>
         </div>
         {/* Ilustración del escritorio (propuesta E, 2026-10-02): sustituye al logo
             eléctrico. Imagen estática con srcset; sin WebGL en la portada. */}

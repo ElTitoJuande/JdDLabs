@@ -25,6 +25,7 @@ export default defineConfig({
         avisoLegal: entry('./aviso-legal.html'),
         privacidad: entry('./privacidad.html'),
         casoCristaleria: entry('./caso-cristaleria.html'),
+        casoClinica: entry('./caso-clinica-del-pie.html'),
         notFound: entry('./404.html'),
       },
     },

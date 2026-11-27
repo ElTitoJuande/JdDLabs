@@ -97,7 +97,8 @@ export const capacidades = [
 // `enfasis`: el cierre del titular que va en la serif `accent-2` (constitucion 3.2.0,
 // aceptado por el propietario el 2026-09-24). Tiene que ser el final literal del titulo.
 export const titulares = {
-  proyecto: { eyebrow: 'Trabajo seleccionado', titulo: 'Un proyecto, contado entero.', enfasis: 'contado entero.' },
+  // 2026-11-27: con la Clínica del Pie ya son dos proyectos publicables.
+  proyecto: { eyebrow: 'Trabajo seleccionado', titulo: 'Proyectos, contados enteros.', enfasis: 'contados enteros.' },
   servicios: { eyebrow: 'Servicios', titulo: 'Lo que hago.', enfasis: 'hago.' },
   stack: { eyebrow: 'Tecnología', titulo: 'Las herramientas que uso.', enfasis: 'que uso.' },
   sobreMi: { eyebrow: 'Sobre mí', titulo: 'La misma persona, de principio a fin.', enfasis: 'de principio a fin.' },
@@ -128,6 +129,14 @@ export const servicios = [
       'Herramientas a medida cuando una plantilla se queda corta: paneles de gestión, reservas, integraciones con lo que ya usas.',
     claves: ['Paneles de gestión', 'Sistemas de reservas', 'APIs e integraciones', 'Bases de datos'],
   },
+  // Validado por el propietario el 2026-11-27. Sin precios.
+  {
+    id: 'presencia-mantenimiento',
+    titulo: 'Presencia y mantenimiento',
+    descripcion:
+      'Que te encuentren en Google y que tu web siga al día. Doy de alta tu perfil de Google y, con el mantenimiento mensual o anual, me encargo de todo lo demás.',
+    claves: ['Perfil de Google', 'Hosting gestionado', 'Actualizaciones y soporte', 'Pequeños cambios'],
+  },
 ];
 
 export const proyecto = {
@@ -153,6 +162,11 @@ export const proyecto = {
   // maqueta. El año de la tarjeta no se declara aqui: se lee de `casoEstudio.anio`,
   // para que no existan dos copias del mismo dato.
   categoria: 'Vidrio y aluminio',
+  // Antes vivian escritos a mano en ProyectoDestacado.jsx y caso.jsx; desde que hay dos
+  // proyectos los lee el componente comun. Texto identico al que ya estaba publicado.
+  titularTarjeta: 'Nueva presencia digital para',
+  tituloCaso: ['Cristalería ', 'Ruteña.'],
+  pieFoto: ['Rute, Córdoba', 'Desde 1977'],
   url: 'https://cristaleriarutena.es',
   textoEnlace: 'Visitar en vivo',
   enlaceCaso: 'Ver caso de estudio',
@@ -221,6 +235,13 @@ export const casoEstudio = {
     highlights: 'Highlights del proyecto',
     tecnologia: 'Tecnología utilizada',
   },
+  // Titulares de los cuatro bloques de la pagina: [titulo, cierre en serif].
+  titulos: {
+    reto: ['Una web a la altura de su trabajo.', 'su trabajo.'],
+    solucion: ['Entender, explorar y contactar.', 'contactar.'],
+    detalles: ['Antes de pedir presupuesto.', 'presupuesto.'],
+    desarrollo: ['Diseño y desarrollo a medida.', 'a medida.'],
+  },
   volver: 'Volver al portfolio',
   // Imagen de apertura. `null` reutiliza `proyecto.captura`, que es justo lo que
   // interesa aqui: la misma portada del cliente que se ve en la tarjeta. Si tampoco la
@@ -232,11 +253,85 @@ export const casoEstudio = {
   imagenHero: null,
 };
 
+// Segundo proyecto: Clínica del Pie María Luisa López (Rute). La clienta da permiso
+// para publicar el proyecto y su caso de estudio (propietario, 2026-11-27).
+//
+// BORRADOR pendiente de revisar por el propietario (2026-11-27). Los hechos salen del
+// repositorio de la clinica (docs/copy-v4.md, docs/diseno.md y CLAUDE.md): desde 2004,
+// colegiada nº 576, cinco paginas, WhatsApp como canal principal, formulario con
+// Resend, mapa fijo de OpenStreetMap, sin cookies de terceros, accesibilidad AA,
+// datos estructurados MedicalClinic. Sin cifras de resultados (principio V).
+export const proyectoClinica = {
+  cliente: 'Clínica del Pie María Luisa López',
+  titularTarjeta: 'Web a medida para',
+  tituloCaso: ['Clínica del Pie ', 'María Luisa López.'],
+  pieFoto: ['Rute, Córdoba', 'Desde 2004'],
+  descripcion:
+    'La Clínica del Pie María Luisa López atiende en Rute desde 2004: podología general, estudio informatizado de la pisada, plantillas a medida y cirugía de uñas y dedos. Diseñé y desarrollé su web desde cero para explicar cada tratamiento con claridad y que pedir cita fuera tan fácil como mandar un WhatsApp.',
+  contexto:
+    'La Clínica del Pie María Luisa López atiende en Rute desde 2004: podología general, estudio informatizado de la pisada, plantillas a medida y cirugía de uñas y dedos.',
+  tecnologias: ['Astro', 'Tailwind', 'Cloudflare', 'Resend'],
+  categoria: 'Podología',
+  url: 'https://clinicadelpiemarialuisa.es',
+  textoEnlace: 'Visitar en vivo',
+  enlaceCaso: 'Ver caso de estudio',
+  urlCaso: '/caso-clinica-del-pie',
+  captura: {
+    src: '/img/fachada-clinica-pie.webp',
+    alt: 'Entrada de la Clínica del Pie en la calle Blas Infante de Rute, con el rótulo y el logotipo de los pies sobre la puerta de cristal.',
+    ancho: 1024,
+    alto: 472,
+  },
+};
+
+export const casoClinica = {
+  presentacion: 'Una web cercana para una clínica de confianza.',
+  objetivo:
+    'Que cualquier paciente, tenga la edad que tenga, entienda qué le pueden hacer y pida cita en un solo paso desde el móvil.',
+  decisiones: [
+    { icono: 'phone', titulo: 'La cita, a un toque', texto: 'WhatsApp como vía principal: en la cabecera, en cada página y con botón flotante en el móvil. Teléfono y formulario, como alternativa.' },
+    { icono: 'user', titulo: 'Para todas las edades', texto: 'Texto grande, buen contraste y botones cómodos de pulsar. Accesibilidad AA pensada para pacientes mayores.' },
+    { icono: 'clock', titulo: 'Rápida y sin rastreadores', texto: 'Páginas estáticas, imágenes optimizadas y un mapa fijo: al abrir la web no se carga nada de terceros ni hace falta aviso de cookies.' },
+  ],
+  desarrollo:
+    'Diseño y desarrollo completo: la identidad visual a partir del logo y del mural de la clínica, las cinco páginas, el formulario de contacto y la puesta en producción.',
+  cliente: 'Clínica del Pie María Luisa López',
+  industria: 'Podología',
+  anio: '2026',
+  duracion: '3 semanas',
+  servicios: 'Diseño web, Desarrollo a medida, SEO local',
+  rol: 'Diseño y desarrollo completo · Juan de Dios Pérez',
+  reto:
+    'María Luisa lleva más de veinte años atendiendo en Rute a niños, deportistas y mayores. Necesitaba una web propia que explicara sus tratamientos sin tecnicismos, transmitiera la confianza que ya tienen sus pacientes y llevara directamente a pedir cita. Buena parte de esos pacientes son mayores: todo tenía que leerse y pulsarse con comodidad.',
+  solucion:
+    'Una web de cinco páginas con fotos reales de la clínica y del equipo, los servicios explicados en un lenguaje sencillo, WhatsApp como vía principal para pedir cita, formulario, teléfono y un mapa con cómo llegar.',
+  highlights: [
+    'Pedir cita por WhatsApp desde cualquier página',
+    'Formulario que trata el motivo de consulta como dato de salud (RGPD)',
+    'Datos estructurados de clínica médica para aparecer bien en Google',
+  ],
+  encabezados: casoEstudio.encabezados,
+  titulos: {
+    reto: ['Una clínica cercana, también en internet.', 'también en internet.'],
+    solucion: ['Explicar, tranquilizar y dar cita.', 'dar cita.'],
+    detalles: ['Antes de pedir cita.', 'cita.'],
+    desarrollo: ['Diseño y desarrollo a medida.', 'a medida.'],
+  },
+  volver: casoEstudio.volver,
+  imagenHero: null,
+};
+
+// Los proyectos de la portada, en orden. Cada uno lleva su caso de estudio.
+export const proyectos = [
+  { ...proyecto, caso: casoEstudio },
+  { ...proyectoClinica, caso: casoClinica },
+];
+
 export const sobreMi = {
   parrafo:
     'Soy desarrollador web y trabajo desde Rute con empresas del pueblo y alrededores que necesitan una web profesional o una herramienta hecha para su negocio.',
   refuerzo:
-    'Atiendo tu llamada, diseño tu proyecto y escribo cada línea de código.',
+    'Atiendo tu llamada, diseño tu web y sigo contigo cuando ya está publicada.',
   // Foto del propietario (2026-09-30), vertical 594x1024 en WebP (38,6 KB) con el fondo
   // recortado, el polo con el logo JdD y el brillo blanco del flequillo retocado: va sin marco, sobre el fondo de la seccion y
   // centrada en el hueco cuadrado con `object-contain`. Nombre de archivo nuevo para que
@@ -253,7 +348,20 @@ export const sobreMi = {
 export const contacto = {
   titular: '¿Hablamos de tu proyecto?',
   invitacion:
-    'Cuéntame qué necesitas. Escríbeme por correo o utiliza el formulario y te responderé lo antes posible.',
+    // 2026-11-26: el plazo se alinea con el "Respuesta en <24 h" de la banda de confianza.
+    'Cuéntame qué necesitas. Escríbeme por correo, por WhatsApp o desde el formulario: te respondo en menos de 24 horas.',
+};
+
+// Textos de los enlaces a WhatsApp y teléfono. Las URL salen de identity.js.
+// 2026-11-27 (propietario): el número no se enseña en pantalla. Se lee la palabra
+// «WhatsApp» como enlace; el número solo vive dentro de wa.me y tel:.
+export const whatsapp = {
+  // Hero y pie: «O escríbeme por» + «WhatsApp» destacado (la palabra es el enlace).
+  invitacion: 'O escríbeme por',
+  enlace: 'WhatsApp',
+  contacto: 'WhatsApp y teléfono',
+  llamar: 'O llámame por teléfono',
+  flotante: 'Escríbeme por WhatsApp',
 };
 
 // Herramientas de trabajo, agrupadas como en la maqueta aprobada por el propietario.
@@ -269,7 +377,8 @@ export const contacto = {
 // El mismo dia el propietario añade Codex a los agentes.
 export const stack = [
   { id: 'lenguajes', categoria: 'Lenguajes', items: ['TypeScript', 'JavaScript', 'PHP', 'SQL', 'HTML5', 'CSS'] },
-  { id: 'frameworks', categoria: 'Frameworks', items: ['React', 'Next.js', 'Express'] },
+  // Astro, añadido el 2026-11-27: es el framework de la web de la Clínica del Pie.
+  { id: 'frameworks', categoria: 'Frameworks', items: ['React', 'Next.js', 'Astro', 'Express'] },
   { id: 'estilos', categoria: 'Estilos', items: ['Tailwind CSS', 'DaisyUI', 'CSS Modules', 'Bootstrap', 'Framer Motion'] },
   { id: 'runtime', categoria: 'Runtime & server', items: ['Node.js', 'Vercel', 'Cloudflare Workers'] },
   { id: 'datos', categoria: 'Bases de datos', items: ['MongoDB', 'MySQL', 'Firebase', 'Supabase'] },
@@ -285,7 +394,7 @@ export const stack = [
 export const secciones = [
   { id: 'inicio', nombre: 'Inicio' },
   { id: 'servicios', nombre: 'Servicios' },
-  { id: 'proyecto', nombre: 'Proyecto destacado' },
+  { id: 'proyecto', nombre: 'Proyectos' },
   { id: 'sobre-mi', nombre: 'Sobre mí' },
   { id: 'contacto', nombre: 'Contacto' },
 ];

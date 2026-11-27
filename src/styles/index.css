@@ -4313,3 +4313,214 @@ textarea.lbi-field {
     display: none;
   }
 }
+
+/* ── WhatsApp y teléfono (2026-11-26) ─────────────────────────────────────────
+   El verde de WhatsApp (#25D366) no llega a 3:1 sobre papel: sobre claro el icono va
+   en green-text; sobre las bandas oscuras, en menta. */
+.hero-whatsapp {
+  margin-top: 22px;
+}
+.hero-whatsapp a,
+.footer-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 17px;
+  border-radius: 6px;
+}
+.hero-whatsapp svg,
+.footer-whatsapp svg {
+  width: 22px;
+  height: 22px;
+  color: var(--green-text);
+  flex-shrink: 0;
+}
+.hero-whatsapp strong,
+.footer-whatsapp strong {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.2s;
+}
+.hero-whatsapp a:hover strong,
+.footer-whatsapp:hover strong {
+  text-decoration-color: var(--green-text);
+}
+.footer-cta-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.footer-whatsapp {
+  font-size: 15px;
+}
+
+/* Contacto: segundo canal con el mismo formato que el correo, y la llamada debajo. */
+.contact-phone {
+  margin-top: 0;
+  padding-top: 28px;
+}
+/* El logo de WhatsApp es relleno y ocupa toda su caja; el sobre del correo, de trazo,
+   deja aire. Al 78 % los dos se ven del mismo tamaño dentro del círculo. */
+.contact-phone .email-icon .icon-whatsapp {
+  width: 28px;
+  height: 28px;
+  color: var(--forest);
+}
+.contact-email > a.contact-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 12px;
+  font-size: 16px;
+  letter-spacing: 0;
+  white-space: normal;
+  color: var(--green-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.contact-email .contact-call .icon {
+  width: 18px;
+  height: 18px;
+}
+.contact-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 22px;
+}
+.contact-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 17px;
+  font-weight: 500;
+}
+.contact-social a .icon-marca {
+  width: 18px;
+  height: 18px;
+  color: var(--green-text);
+}
+.contact-social a:hover {
+  color: var(--green-text);
+}
+
+/* Botón flotante: solo en móvil. Se esconde en hero, Contacto y pie (lo decide
+   WhatsAppFlotante.jsx), así nunca tapa el botón de enviar ni repite el número. */
+.whatsapp-flotante {
+  display: none;
+}
+@media (max-width: 767px) {
+  .whatsapp-flotante {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--forest);
+    color: var(--mint);
+    box-shadow: 0 6px 20px #07121640;
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  }
+  .whatsapp-flotante svg {
+    width: 28px;
+    height: 28px;
+  }
+  .whatsapp-flotante[data-visible="false"] {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+  }
+  /* Foco en green-text (el global): la menta no se ve contra el papel. */
+  .whatsapp-flotante:focus-visible {
+    outline-offset: 3px;
+  }
+  .contact-social {
+    gap: 4px 22px;
+  }
+  .hero-whatsapp a {
+    font-size: 16px;
+  }
+  /* Cinco canales en «Conecta»: con tres columnas fijas, a 320 px se partían las
+     palabras. Columnas de ancho mínimo: dos en móvil estrecho, tres desde ~400 px. */
+  /* Chips de ancho propio: en rejilla de tres columnas, «Instagram» se partía. */
+  .footer-columns > div:not(:first-child) ul.redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .footer-columns > div:not(:first-child) ul.redes li a {
+    justify-content: flex-start;
+    gap: 8px;
+    padding-inline: 12px 14px;
+    white-space: nowrap;
+  }
+  .contact-phone .email-icon .icon-whatsapp {
+    width: 18px;
+    height: 18px;
+  }
+  /* Más aire dentro de las tarjetas de correo y WhatsApp. */
+  .contact-email,
+  .contact-phone {
+    padding: 24px 22px 22px;
+  }
+  /* En móvil son dos tarjetas: la regla general de arriba (margin-top: 0) las pegaba. */
+  .contact-email + .contact-phone {
+    margin-top: 14px;
+  }
+}
+@media (max-width: 359px) {
+  .contact-email,
+  .contact-phone {
+    padding: 22px 18px 20px;
+  }
+}
+/* Logos de redes del pie: el mismo tamaño que tenía la flecha, en menta sobre oscuro. */
+.footer-columns .redes a .icon-marca {
+  width: 17px;
+  height: 17px;
+  color: var(--mint);
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-flotante {
+    transition: none;
+  }
+}
+
+/* Dos proyectos en la portada (2026-11-27): uno debajo de otro, separados por un filete. */
+.project-list > .project-grid + .project-grid {
+  margin-top: clamp(40px, 6vw, 72px);
+  padding-top: clamp(40px, 6vw, 72px);
+  border-top: 1px solid var(--line);
+}
+
+/* Pie legal en móvil: «Aviso legal» heredaba la regla de :first-child (13 px y 4 px de
+   relleno) y quedaba desalineado con «Política de privacidad». Los dos, iguales. */
+@media (max-width: 767px) {
+  .footer-legal nav {
+    align-items: center;
+  }
+  .footer-legal nav a,
+  .footer-legal nav a:first-child {
+    font-size: 12px;
+    line-height: 1.25;
+    padding: 14px 0;
+    margin-block: -14px;
+  }
+}

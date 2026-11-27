@@ -1,11 +1,12 @@
 import { servicios, titulares } from "../content/copy";
 import { TituloSeccion } from "../components/TituloSeccion";
 import { Icon } from "../components/Icon";
-const icons = ["web", "store", "settings"];
+const icons = ["web", "store", "settings", "pin"];
 const features = [
   ["pencil", "user", "phone", "search"],
   ["cart", "card", "box", "mail"],
   ["chart", "calendar", "link", "database"],
+  ["search", "server", "clock", "pencil"],
 ];
 export function Servicios() {
   return (

@@ -13,6 +13,13 @@ export const identity = {
   pais: 'España',
   email: 'hola@jddlabs.dev',
   dominio: 'jddlabs.dev',
+  // Linea de JdDLabs con WhatsApp Business (propietario, 2026-11-26). `telefono` es la
+  // forma que se lee en pantalla; `telefonoE164` la que usan tel: y wa.me. Ningun
+  // componente escribe el numero a mano: todos lo leen de aqui.
+  telefono: '+34 603 23 43 01',
+  telefonoE164: '+34603234301',
+  // Mensaje ya escrito al abrir WhatsApp, literal del propietario.
+  mensajeWhatsApp: 'Hola Juande, vengo desde jddlabs.dev',
 };
 
 // Formas listas para usar en href, derivadas de los valores canonicos de arriba para
@@ -20,11 +27,23 @@ export const identity = {
 
 export const enlaces = {
   email: `mailto:${identity.email}`,
+  telefono: `tel:${identity.telefonoE164}`,
+  // wa.me quiere el numero sin "+" ni espacios.
+  whatsapp: `https://wa.me/${identity.telefonoE164.replace(/\D/g, '')}?text=${encodeURIComponent(identity.mensajeWhatsApp)}`,
   sitio: `https://${identity.dominio}`,
+  linkedin: 'https://www.linkedin.com/company/jddlabs/',
   // Cuenta que el propietario abre el 2026-09-25 (dato suyo, 2026-09-24).
   instagram: 'https://www.instagram.com/jddlabs/',
   github: 'https://github.com/ElTitoJuande',
 };
+
+// Redes, en el orden en que se pintan en Contacto y en el pie (mismo aria-label en los
+// dos sitios).
+export const redes = [
+  { nombre: 'Instagram', icono: 'instagram', href: enlaces.instagram },
+  { nombre: 'LinkedIn', icono: 'linkedin', href: enlaces.linkedin },
+  { nombre: 'GitHub', icono: 'github', href: enlaces.github },
+];
 
 // Claves sin las cuales el Aviso Legal incumple el articulo 10 de la LSSI.
 const CLAVES_OBLIGATORIAS = ['razonSocial', 'nif', 'domicilio'];
