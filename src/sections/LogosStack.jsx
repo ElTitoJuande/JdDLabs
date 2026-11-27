@@ -1,4 +1,5 @@
 import {
+  SiAstro,
   SiClaude,
   SiCloudflare,
   SiDocker,
@@ -16,6 +17,7 @@ import {
   SiTailwindcss,
   SiTypescript,
   SiVercel,
+  SiVite,
 } from "react-icons/si";
 import { useEffect, useState } from "react";
 import { LogoLoop } from "../components/LogoLoop";
@@ -40,6 +42,8 @@ const logos = [
   { node: <SiTypescript title="TypeScript" />, title: "TypeScript" },
   { node: <SiReact title="React" />, title: "React" },
   { node: <SiNextdotjs title="Next.js" />, title: "Next.js" },
+  { node: <SiAstro title="Astro" />, title: "Astro" },
+  { node: <SiVite title="Vite" />, title: "Vite" },
   { node: <SiNodedotjs title="Node.js" />, title: "Node.js" },
   { node: <SiTailwindcss title="Tailwind CSS" />, title: "Tailwind CSS" },
   { node: <SiJavascript title="JavaScript" />, title: "JavaScript" },

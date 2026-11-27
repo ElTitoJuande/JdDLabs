@@ -256,7 +256,9 @@ export const casoEstudio = {
 // Segundo proyecto: Clínica del Pie María Luisa López (Rute). La clienta da permiso
 // para publicar el proyecto y su caso de estudio (propietario, 2026-11-27).
 //
-// BORRADOR pendiente de revisar por el propietario (2026-11-27). Los hechos salen del
+// Revisado por el propietario el 2026-11-27: 3 semanas de trabajo efectivo (la cuarta fue
+// espera por coordinación con la clienta), perfil de Google incluido y sin web previa.
+// Los hechos salen del
 // repositorio de la clinica (docs/copy-v4.md, docs/diseno.md y CLAUDE.md): desde 2004,
 // colegiada nº 576, cinco paginas, WhatsApp como canal principal, formulario con
 // Resend, mapa fijo de OpenStreetMap, sin cookies de terceros, accesibilidad AA,
@@ -299,10 +301,10 @@ export const casoClinica = {
   industria: 'Podología',
   anio: '2026',
   duracion: '3 semanas',
-  servicios: 'Diseño web, Desarrollo a medida, SEO local',
+  servicios: 'Diseño web, Desarrollo a medida, SEO local, Perfil de Google',
   rol: 'Diseño y desarrollo completo · Juan de Dios Pérez',
   reto:
-    'María Luisa lleva más de veinte años atendiendo en Rute a niños, deportistas y mayores. Necesitaba una web propia que explicara sus tratamientos sin tecnicismos, transmitiera la confianza que ya tienen sus pacientes y llevara directamente a pedir cita. Buena parte de esos pacientes son mayores: todo tenía que leerse y pulsarse con comodidad.',
+    'María Luisa lleva más de veinte años atendiendo en Rute a niños, deportistas y mayores, pero la clínica no tenía web propia. Necesitaba una que explicara sus tratamientos sin tecnicismos, transmitiera la confianza que ya tienen sus pacientes y llevara directamente a pedir cita. Buena parte de esos pacientes son mayores: todo tenía que leerse y pulsarse con comodidad.',
   solucion:
     'Una web de cinco páginas con fotos reales de la clínica y del equipo, los servicios explicados en un lenguaje sencillo, WhatsApp como vía principal para pedir cita, formulario, teléfono y un mapa con cómo llegar.',
   highlights: [
@@ -377,14 +379,15 @@ export const whatsapp = {
 // El mismo dia el propietario añade Codex a los agentes.
 export const stack = [
   { id: 'lenguajes', categoria: 'Lenguajes', items: ['TypeScript', 'JavaScript', 'PHP', 'SQL', 'HTML5', 'CSS'] },
-  // Astro, añadido el 2026-11-27: es el framework de la web de la Clínica del Pie.
-  { id: 'frameworks', categoria: 'Frameworks', items: ['React', 'Next.js', 'Astro', 'Express'] },
+  // 2026-11-27: Astro (web de la Clínica del Pie) y Vite (este portfolio y Cristalería).
+  // Playwright y Spec Kit, el mismo dia: se usan en los tres proyectos.
+  { id: 'frameworks', categoria: 'Frameworks', items: ['React', 'Next.js', 'Astro', 'Vite', 'Express'] },
   { id: 'estilos', categoria: 'Estilos', items: ['Tailwind CSS', 'DaisyUI', 'CSS Modules', 'Bootstrap', 'Framer Motion'] },
   { id: 'runtime', categoria: 'Runtime & server', items: ['Node.js', 'Vercel', 'Cloudflare Workers'] },
   { id: 'datos', categoria: 'Bases de datos', items: ['MongoDB', 'MySQL', 'Firebase', 'Supabase'] },
-  { id: 'cloud', categoria: 'Cloud & DevOps', items: ['Cloudflare', 'Cloudflare Pages', 'Docker', 'GitHub'] },
+  { id: 'cloud', categoria: 'Cloud & DevOps', items: ['Cloudflare', 'Cloudflare Pages', 'Docker', 'GitHub', 'Playwright'] },
   { id: 'integraciones', categoria: 'Integraciones', items: ['OpenAI', 'Anthropic Claude', 'Stripe', 'Resend', 'Formspree'] },
-  { id: 'agentes', categoria: 'Agentes de IA', items: ['Claude Code', 'Codex', 'OpenCode'] },
+  { id: 'agentes', categoria: 'Agentes de IA', items: ['Claude Code', 'Codex', 'OpenCode', 'Spec Kit'] },
 ];
 
 // La clave `testimonio` NO existe a proposito (FR-007, principio V). El bloque de
