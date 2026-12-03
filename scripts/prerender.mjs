@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
 const hashes = new Set();
 try {
-  const pages = [['index','main','Portada'],['caso-cristaleria','caso','CasoCristaleria'],['caso-clinica-del-pie','caso-clinica','CasoClinica'],['aviso-legal','legal','PaginaLegal'],['privacidad','legal','PaginaLegal'],['404','notfound','NoEncontrada']];
+  const pages = [['index','main','Portada'],['caso-cristaleria','caso','CasoCristaleria'],['aviso-legal','legal','PaginaLegal'],['privacidad','legal','PaginaLegal'],['404','notfound','NoEncontrada']];
   for (const [file, entry, component] of pages) {
     const module = await server.ssrLoadModule('/src/entries/' + entry + '.jsx');
     const props = entry === 'legal' ? { documento: module.DOCUMENTOS[file] } : {};

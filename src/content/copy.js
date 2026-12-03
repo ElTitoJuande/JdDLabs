@@ -97,8 +97,7 @@ export const capacidades = [
 // `enfasis`: el cierre del titular que va en la serif `accent-2` (constitucion 3.2.0,
 // aceptado por el propietario el 2026-09-24). Tiene que ser el final literal del titulo.
 export const titulares = {
-  // 2026-11-27: con la Clínica del Pie ya son dos proyectos publicables.
-  proyecto: { eyebrow: 'Trabajo seleccionado', titulo: 'Proyectos, contados enteros.', enfasis: 'contados enteros.' },
+  proyecto: { eyebrow: 'Trabajo seleccionado', titulo: 'Un proyecto, contado entero.', enfasis: 'contado entero.' },
   servicios: { eyebrow: 'Servicios', titulo: 'Lo que hago.', enfasis: 'hago.' },
   stack: { eyebrow: 'Tecnología', titulo: 'Las herramientas que uso.', enfasis: 'que uso.' },
   sobreMi: { eyebrow: 'Sobre mí', titulo: 'La misma persona, de principio a fin.', enfasis: 'de principio a fin.' },
@@ -253,80 +252,9 @@ export const casoEstudio = {
   imagenHero: null,
 };
 
-// Segundo proyecto: Clínica del Pie María Luisa López (Rute). La clienta da permiso
-// para publicar el proyecto y su caso de estudio (propietario, 2026-11-27).
-//
-// Revisado por el propietario el 2026-11-27: 3 semanas de trabajo efectivo (la cuarta fue
-// espera por coordinación con la clienta), perfil de Google incluido y sin web previa.
-// Los hechos salen del
-// repositorio de la clinica (docs/copy-v4.md, docs/diseno.md y CLAUDE.md): desde 2004,
-// colegiada nº 576, cinco paginas, WhatsApp como canal principal, formulario con
-// Resend, mapa fijo de OpenStreetMap, sin cookies de terceros, accesibilidad AA,
-// datos estructurados MedicalClinic. Sin cifras de resultados (principio V).
-export const proyectoClinica = {
-  cliente: 'Clínica del Pie María Luisa López',
-  titularTarjeta: 'Web a medida para',
-  tituloCaso: ['Clínica del Pie ', 'María Luisa López.'],
-  pieFoto: ['Rute, Córdoba', 'Desde 2004'],
-  descripcion:
-    'La Clínica del Pie María Luisa López atiende en Rute desde 2004: podología general, estudio informatizado de la pisada, plantillas a medida y cirugía de uñas y dedos. Diseñé y desarrollé su web desde cero para explicar cada tratamiento con claridad y que pedir cita fuera tan fácil como mandar un WhatsApp.',
-  contexto:
-    'La Clínica del Pie María Luisa López atiende en Rute desde 2004: podología general, estudio informatizado de la pisada, plantillas a medida y cirugía de uñas y dedos.',
-  tecnologias: ['Astro', 'Tailwind', 'Cloudflare', 'Resend'],
-  categoria: 'Podología',
-  url: 'https://clinicadelpiemarialuisa.es',
-  textoEnlace: 'Visitar en vivo',
-  enlaceCaso: 'Ver caso de estudio',
-  urlCaso: '/caso-clinica-del-pie',
-  captura: {
-    src: '/img/fachada-clinica-pie.webp',
-    alt: 'Entrada de la Clínica del Pie en la calle Blas Infante de Rute, con el rótulo y el logotipo de los pies sobre la puerta de cristal.',
-    ancho: 1024,
-    alto: 472,
-  },
-};
-
-export const casoClinica = {
-  presentacion: 'Una web cercana para una clínica de confianza.',
-  objetivo:
-    'Que cualquier paciente, tenga la edad que tenga, entienda qué le pueden hacer y pida cita en un solo paso desde el móvil.',
-  decisiones: [
-    { icono: 'phone', titulo: 'La cita, a un toque', texto: 'WhatsApp como vía principal: en la cabecera, en cada página y con botón flotante en el móvil. Teléfono y formulario, como alternativa.' },
-    { icono: 'user', titulo: 'Para todas las edades', texto: 'Texto grande, buen contraste y botones cómodos de pulsar. Accesibilidad AA pensada para pacientes mayores.' },
-    { icono: 'clock', titulo: 'Rápida y sin rastreadores', texto: 'Páginas estáticas, imágenes optimizadas y un mapa fijo: al abrir la web no se carga nada de terceros ni hace falta aviso de cookies.' },
-  ],
-  desarrollo:
-    'Diseño y desarrollo completo: la identidad visual a partir del logo y del mural de la clínica, las cinco páginas, el formulario de contacto y la puesta en producción.',
-  cliente: 'Clínica del Pie María Luisa López',
-  industria: 'Podología',
-  anio: '2026',
-  duracion: '3 semanas',
-  servicios: 'Diseño web, Desarrollo a medida, SEO local, Perfil de Google',
-  rol: 'Diseño y desarrollo completo · Juan de Dios Pérez',
-  reto:
-    'María Luisa lleva más de veinte años atendiendo en Rute a niños, deportistas y mayores, pero la clínica no tenía web propia. Necesitaba una que explicara sus tratamientos sin tecnicismos, transmitiera la confianza que ya tienen sus pacientes y llevara directamente a pedir cita. Buena parte de esos pacientes son mayores: todo tenía que leerse y pulsarse con comodidad.',
-  solucion:
-    'Una web de cinco páginas con fotos reales de la clínica y del equipo, los servicios explicados en un lenguaje sencillo, WhatsApp como vía principal para pedir cita, formulario, teléfono y un mapa con cómo llegar.',
-  highlights: [
-    'Pedir cita por WhatsApp desde cualquier página',
-    'Formulario que trata el motivo de consulta como dato de salud (RGPD)',
-    'Datos estructurados de clínica médica para aparecer bien en Google',
-  ],
-  encabezados: casoEstudio.encabezados,
-  titulos: {
-    reto: ['Una clínica cercana, también en internet.', 'también en internet.'],
-    solucion: ['Explicar, tranquilizar y dar cita.', 'dar cita.'],
-    detalles: ['Antes de pedir cita.', 'cita.'],
-    desarrollo: ['Diseño y desarrollo a medida.', 'a medida.'],
-  },
-  volver: casoEstudio.volver,
-  imagenHero: null,
-};
-
 // Los proyectos de la portada, en orden. Cada uno lleva su caso de estudio.
 export const proyectos = [
   { ...proyecto, caso: casoEstudio },
-  { ...proyectoClinica, caso: casoClinica },
 ];
 
 export const sobreMi = {
@@ -379,7 +307,7 @@ export const whatsapp = {
 // El mismo dia el propietario añade Codex a los agentes.
 export const stack = [
   { id: 'lenguajes', categoria: 'Lenguajes', items: ['TypeScript', 'JavaScript', 'PHP', 'SQL', 'HTML5', 'CSS'] },
-  // 2026-11-27: Astro (web de la Clínica del Pie) y Vite (este portfolio y Cristalería).
+  // 2026-11-27: Astro y Vite (este portfolio y Cristalería).
   // Playwright y Spec Kit, el mismo dia: se usan en los tres proyectos.
   { id: 'frameworks', categoria: 'Frameworks', items: ['React', 'Next.js', 'Astro', 'Vite', 'Express'] },
   { id: 'estilos', categoria: 'Estilos', items: ['Tailwind CSS', 'DaisyUI', 'CSS Modules', 'Bootstrap', 'Framer Motion'] },
@@ -397,7 +325,7 @@ export const stack = [
 export const secciones = [
   { id: 'inicio', nombre: 'Inicio' },
   { id: 'servicios', nombre: 'Servicios' },
-  { id: 'proyecto', nombre: 'Proyectos' },
+  { id: 'proyecto', nombre: 'Proyecto destacado' },
   { id: 'sobre-mi', nombre: 'Sobre mí' },
   { id: 'contacto', nombre: 'Contacto' },
 ];
